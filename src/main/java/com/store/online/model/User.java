@@ -1,9 +1,12 @@
 package com.store.online.model;
 
 import com.store.online.model.enumeration.Role;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 @Component
+@Scope("prototype")
 public class User {
     private String name;
     private String lastName;
@@ -15,6 +18,13 @@ public class User {
     private String phoneNumber;
 
     private Role role;
+
+    //@Autowired
+    public User(String login, String password, Role role) {
+        this.login = login;
+        this.password = password;
+        this.role = role;
+    }
 
     public String getName() {
         return name;
@@ -68,7 +78,14 @@ public class User {
         return role;
     }
 
+    @Autowired
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    @Override
+    public String toString() {
+        return "User:" + "name=" + name + ", lastName='" + lastName + ", login='" + login + ", password='" + password + '\'' +
+                ", email='" + email + ", phoneNumber='" + phoneNumber + ", role=" + role + ".";
     }
 }

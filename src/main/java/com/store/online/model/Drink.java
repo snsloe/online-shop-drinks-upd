@@ -3,7 +3,6 @@ package com.store.online.model;
 import com.store.online.model.enumeration.Country;
 import com.store.online.model.enumeration.Manufacturer;
 import com.store.online.model.enumeration.Package;
-import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
@@ -62,5 +61,17 @@ public abstract class Drink {
 
     public void setaPackage(Package aPackage) {
         this.aPackage = aPackage;
+    }
+
+    @Override
+    public String toString() {
+        return "Drink{" +
+                "name='" + name + '\'' +
+                ", price=" + price +
+                ", weight=" + weight +
+                ", manufacturer=" + manufacturer +
+                ", country=" + country +
+                ", aPackage=" + aPackage +
+                '}';
     }
 }
