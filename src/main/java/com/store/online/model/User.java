@@ -20,9 +20,11 @@ public class User {
     private Role role;
 
     //@Autowired
-    public User(String login, String password, Role role) {
+    public User(String login, String password, String name, String lastName, Role role) {
         this.login = login;
         this.password = password;
+        this.name = name;
+        this.lastName = lastName;
         this.role = role;
     }
 

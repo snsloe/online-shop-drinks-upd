@@ -32,6 +32,7 @@ public class Coffee extends Drink {
 
     @Override
     public String toString() {
-        return "Coffee: " + "Coffee Type=" + coffeeType + ", Roasting=" + roasting + ".";
+        return "Coffee: " + "Coffee name: " + this.getName() + ", Price: " + this.getPrice() + ", package: " + this.getaPackage() +
+                "\nCoffee Type: " + coffeeType + ", Roasting: " + roasting + ".";
     }
 }

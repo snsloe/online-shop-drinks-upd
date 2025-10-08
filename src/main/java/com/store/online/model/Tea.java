@@ -33,6 +33,7 @@ public class Tea extends Drink {
 
     @Override
     public String toString() {
-        return "Tea: " + "Tea Type=" + teaType + ", Aroma=" + aroma + ".";
+        return "Tea: \nTea Name: " + this.getName() + ", Price: " + this.getPrice() + ", package: " + this.getaPackage() +
+                "\nTea Type: " + teaType + ", Aroma: " + aroma + ",";
     }
 }

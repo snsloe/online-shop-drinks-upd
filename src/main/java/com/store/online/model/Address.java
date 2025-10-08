@@ -13,6 +13,17 @@ public class Address {
     private String apartment;
     private String index;
 
+    public Address(Country country, String region, String city, String street, String house) {
+        this.country = country;
+        this.region = region;
+        this.city = city;
+        this.street = street;
+        this.house = house;
+    }
+
+    public Address() {
+        }
+
     public Country getCountry() {
         return country;
     }

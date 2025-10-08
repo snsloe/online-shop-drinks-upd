@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,6 +28,7 @@ public class Order {
         this.address = address;
         this.totalPrice = calculateOrderPrice();
         this.status = Status.NEW;
+
     }
 
     public LocalDateTime getOrderDate() {
@@ -100,14 +102,19 @@ public class Order {
         calculateOrderPrice();
     }
 
+    public String parseDate() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm");
+        return orderDate.format(formatter);
+    }
+
 
     @Override
     public String toString() {
-        if (cartItemArray.isEmpty()) {
-            this.status = Status.CANSEL;
-            return "Cart is empty. Order canceled.";
-        }
-        return "Order: " + "orderDate=" + orderDate + ", user=" + user + ", address=" + address +
-                ", totalPrice=" + totalPrice + ", status=" + status + ", cartItemArray=" + cartItemArray + ", totalPrice=" + calculateOrderPrice();
+//        if (cartItemArray.isEmpty()) {
+//            //this.status = Status.CANSEL;
+//            return "Cart is empty. Order canceled.";
+//        }
+        return "Order: " + "orderDate: " + parseDate() + ", user: " + user + ", address: " + address + ", totalPrice: " + totalPrice +
+                "\n           status: " + status + ", cartItemArray: " + cartItemArray + ", totalPrice:" + calculateOrderPrice();
     }
 }

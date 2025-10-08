@@ -3,10 +3,7 @@ package com.store.online.service;
 import com.store.online.model.Coffee;
 import com.store.online.model.Drink;
 import com.store.online.model.Tea;
-import com.store.online.model.enumeration.Aroma;
-import com.store.online.model.enumeration.CoffeeType;
-import com.store.online.model.enumeration.Roasting;
-import com.store.online.model.enumeration.TeaType;
+import com.store.online.model.enumeration.*;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -41,6 +38,17 @@ public class DrinkService {
 
     public void setDrinks(List<Drink> drinks) {
         this.drinks = drinks;
+    }
+
+    public void addDrink(Drink drink) {
+        drinks.add(drink);
+        System.out.println("Drink " + drink.getName() +" added successfully.");
+    }
+
+    public void removeDrink(int index) {
+        Drink removedDrink = drinks.get(index);
+        drinks.remove(index);
+        System.out.println("Drink" + removedDrink.getName() + " removed successfully.");
     }
 
     public List<Drink> getAllDrinks() {
