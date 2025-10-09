@@ -2,11 +2,7 @@ package com.store.online.model;
 
 import com.store.online.model.enumeration.Aroma;
 import com.store.online.model.enumeration.TeaType;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
 
-@Component
-@Scope("prototype")
 public class Tea extends Drink {
     private TeaType teaType;
     private Aroma aroma;
@@ -33,7 +29,7 @@ public class Tea extends Drink {
 
     @Override
     public String toString() {
-        return "Tea: \nTea Name: " + this.getName() + ", Price: " + this.getPrice() + ", package: " + this.getaPackage() +
-                "\nTea Type: " + teaType + ", Aroma: " + aroma + ",";
+        return "Tea: Tea Name: " + this.getName() + ", Price: " + this.getPrice() + ", Package: " + this.getaPackage() +
+                "\n     Tea type: " + teaType + ", Aroma: " + aroma + ",";
     }
 }

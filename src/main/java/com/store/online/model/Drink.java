@@ -6,7 +6,6 @@ import com.store.online.model.enumeration.Package;
 
 import java.math.BigDecimal;
 
-//@Component
 public abstract class Drink {
     private String name;
     private BigDecimal price;

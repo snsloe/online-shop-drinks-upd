@@ -7,6 +7,8 @@ import com.store.online.service.DrinkService;
 import com.store.online.service.OrderService;
 import com.store.online.service.UserService;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class ConsoleApp {
@@ -28,7 +30,7 @@ public class ConsoleApp {
         String lastNameUser = scanner.nextLine();
 
         System.out.println("Choose role: ");
-        Role role = userService.askRole(scanner);
+        Role role = askRole(scanner);
         User user = userService.createUser(loginUser, passUser, nameUser, lastNameUser, role);
         System.out.println(role + " " + loginUser + " " + "successfully created");
 
@@ -40,7 +42,26 @@ public class ConsoleApp {
             CustomerMenu customerMenu = context.getBean(CustomerMenu.class);
             customerMenu.processCustomer(context, scanner, user);
         }
+    }
 
+    public static Role askRole(Scanner scanner) {
+        System.out.println("  1) Admin \n  2) Customer");
+        byte userRole;
+        Role role = null;
 
+        try {
+            userRole = scanner.nextByte();
+            if (userRole == 1) {
+                return Role.ADMIN;
+            } else if (userRole == 2) {
+                return Role.CUSTOMER;
+            } else {
+                System.out.println("Wrong role. Try again: ");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Wrong role. Try again: ");
+            scanner.nextLine();
+        }
+        return askRole(scanner);
     }
 }

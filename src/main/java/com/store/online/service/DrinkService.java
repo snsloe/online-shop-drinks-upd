@@ -42,13 +42,12 @@ public class DrinkService {
 
     public void addDrink(Drink drink) {
         drinks.add(drink);
-        System.out.println("Drink " + drink.getName() +" added successfully.");
     }
 
     public void removeDrink(int index) {
         Drink removedDrink = drinks.get(index);
         drinks.remove(index);
-        System.out.println("Drink" + removedDrink.getName() + " removed successfully.");
+
     }
 
     public List<Drink> getAllDrinks() {

@@ -1,9 +1,6 @@
 package com.store.online.model;
 
 import com.store.online.model.enumeration.Status;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -11,8 +8,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-@Component
-@Scope("prototype")
 public class Order {
     private LocalDateTime orderDate;
     private User user;
@@ -21,7 +16,6 @@ public class Order {
     private Status status;
     private List<CartItem> cartItemArray = new ArrayList<>();
 
-    @Autowired
     public Order(User user, Address address) {
         this.orderDate = LocalDateTime.now();
         this.user = user;
@@ -60,7 +54,6 @@ public class Order {
         return address;
     }
 
-    @Autowired
     public void setAddress(Address address) {
         this.address = address;
     }
@@ -78,11 +71,9 @@ public class Order {
         return cartItemArray;
     }
 
-    @Autowired
     public void setCartItemArray(List<CartItem> cartItemArray) {
         this.cartItemArray = cartItemArray;
     }
-
 
     public BigDecimal calculateOrderPrice() {
         BigDecimal orderPrice = BigDecimal.valueOf(0);
@@ -94,16 +85,16 @@ public class Order {
 
     public void addItem(CartItem item) {
         cartItemArray.add(item);
-        calculateOrderPrice();
+        this.totalPrice = calculateOrderPrice();
     }
 
     public void removeItem(CartItem item) {
         cartItemArray.remove(item);
-        calculateOrderPrice();
+        this.totalPrice = calculateOrderPrice();
     }
 
     public String parseDate() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         return orderDate.format(formatter);
     }
 
@@ -114,7 +105,7 @@ public class Order {
 //            //this.status = Status.CANSEL;
 //            return "Cart is empty. Order canceled.";
 //        }
-        return "Order: " + "orderDate: " + parseDate() + ", user: " + user + ", address: " + address + ", totalPrice: " + totalPrice +
-                "\n           status: " + status + ", cartItemArray: " + cartItemArray + ", totalPrice:" + calculateOrderPrice();
+        return "Order: " + "Order date: " + parseDate() + ", \n" + user + "\n   " + address + "\n   totalPrice: " + totalPrice +
+                "\n   status: " + status + ", cartItemArray: " + cartItemArray + ", totalPrice:" + calculateOrderPrice();
     }
 }

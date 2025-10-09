@@ -43,15 +43,12 @@ public class OrderService {
         return new Order(user, address);
     }
 
-    public void canselOrder(int option) {
+    public void canсelOrder(int option) {
         orders.get(option).setStatus(Status.CANSEL);
     }
 
     public void changeStatus(int indexOrder, Status currentStatus) {
-        if (currentStatus == Status.DONE) {
-            System.out.println("The work on the order is completed.");
-            return;
-        }
+
         ArrayList<Status> statuses = new ArrayList<>(Arrays.asList(Status.values()));
         int indexStatus = statuses.indexOf(currentStatus);
         orders.get(indexOrder).setStatus(statuses.get(indexStatus+1));

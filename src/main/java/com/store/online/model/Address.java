@@ -1,9 +1,7 @@
 package com.store.online.model;
 
 import com.store.online.model.enumeration.Country;
-import org.springframework.stereotype.Component;
 
-@Component
 public class Address {
     private Country country;
     private String region;
@@ -82,7 +80,7 @@ public class Address {
 
     @Override
     public String toString() {
-        return "Address: " + "country=" + country + ", region=" + region + ", city=" + city + ", street=" + street +
-                ", house=" + house + ", apartment=" + apartment + ", index=" + index + ".";
+        return "Address: " + country + ", " + region + ", " + city +
+                "\n     street: " + street + ", house: " + house + ", apartment: " + apartment + ".";
     }
 }
