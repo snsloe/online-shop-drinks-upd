@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -69,21 +70,22 @@ public class AdminMenu {
             try {
                 System.out.println("Enter name: ");
                 scanner.nextLine();
-                drink.setName(scanner.nextLine());
+                String nameDrink = scanner.nextLine();
                 System.out.println("Enter price: ");
-                drink.setPrice(scanner.nextBigDecimal());
+                BigDecimal priceDrink =  scanner.nextBigDecimal();
                 System.out.println("Enter weight: ");
-                drink.setWeight(scanner.nextFloat());
+                float weightDrink = scanner.nextFloat();
                 scanner.nextLine();
                 System.out.println("Enter manufacturer: ");
                 System.out.println("Available manufacturers: " + Arrays.toString(Manufacturer.values()));
-                drink.setManufacturer(Manufacturer.valueOf(scanner.nextLine().trim().toUpperCase()));
+                Manufacturer manufacturerDrink = Manufacturer.valueOf(scanner.nextLine().trim().toUpperCase());
                 System.out.println("Enter country: ");
                 System.out.println("Available countries: " + Arrays.toString(Country.values()));
-                drink.setCountry(Country.valueOf(scanner.nextLine().trim().toUpperCase()));
+                Country countryDrink = Country.valueOf(scanner.nextLine().trim().toUpperCase());
                 System.out.println("Enter package: ");
                 System.out.println("Available packages: " + Arrays.toString(Package.values()));
-                drink.setaPackage(Package.valueOf(scanner.nextLine().trim().toUpperCase()));
+                Package pakageDrink = Package.valueOf(scanner.nextLine().trim().toUpperCase());
+                drinkService.inputMainDrinkData(drink, nameDrink, priceDrink, weightDrink, manufacturerDrink, countryDrink, pakageDrink);
                 return;
             } catch (Exception e) {
                 System.out.println("Wrong format. Try again: ");
@@ -114,97 +116,55 @@ public class AdminMenu {
                 scanner.nextLine();
             }
         }
-
         inputMainDrink(drink);
 
-        if (type == 1) {
-            Tea tea = (Tea) drink;
-            while (true) {
-                try {
-                    System.out.println("Enter tea type: ");
-                    System.out.println("Available tea types: " + Arrays.toString(TeaType.values()));
-                    tea.setTeaType(TeaType.valueOf(scanner.nextLine().trim().toUpperCase()));
-                    System.out.println("Enter aroma: ");
-                    System.out.println("Available aromas: " + Arrays.toString(Aroma.values()));
-                    tea.setAroma(Aroma.valueOf(scanner.nextLine().trim().toUpperCase()));
-                    System.out.println("The drink creation is completed.");
-                    System.out.println(tea);
-                    System.out.println("Finish adding the drink?\n  1) Yes\n  2) No");
-                    int choice = scanner.nextInt();
-                    if (choice == 1) {
-                        drinkService.addDrink(tea);
-                        System.out.println("Drink " + tea.getName() +" added successfully.");
-                        return;
-                    } else if (choice == 2) {
-                        System.out.println("Drink " + tea.getName() + " was not added.");
-                        return;
-                    }
-                } catch (InputMismatchException e) {
-                    System.out.println("Wrong format. Try again: ");
-                    scanner.nextLine();
-                }
-            }
-        } else {
-            Coffee coffee = (Coffee) drink;
-            while (true) {
-                try {
-                    System.out.println("Enter coffee types: ");
-                    System.out.println("Available Coffee Type: " + Arrays.toString(CoffeeType.values()));
-                    coffee.setCoffeeType(CoffeeType.valueOf(scanner.nextLine().trim().toUpperCase()));
-                    System.out.println("Enter roastings: ");
-                    System.out.println("Available roasting: " + Arrays.toString(Roasting.values()));
-                    coffee.setRoasting(Roasting.valueOf(scanner.nextLine().trim().toUpperCase()));
-                    System.out.println("The drink creation is completed.");
-                    System.out.println(coffee);
-                    System.out.println("Finish adding the drink?\n  1) Yes\n  2) No");
-                    int choice = scanner.nextInt();
-                    if (choice == 1) {
-                        drinkService.addDrink(coffee);
-                        System.out.println("Drink " + coffee.getName() +" added successfully.");
-                        return;
-                    } else if (choice == 2) {
-                        System.out.println("Drink " + coffee.getName() + " was not added.");
-                        return;
-                    }
-                } catch (InputMismatchException e) {
-                    System.out.println("Wrong format. Try again: ");
-                    scanner.nextLine();
-                }
-            }
-        }
-    }
-
-    public void removeDrink() {
-        drinkService.showDrinks();
-        int choice = -1;
         while (true) {
-            System.out.println("Select the number of the drink to delete: ");
-
             try {
-                choice = scanner.nextInt() - 1;
-                if (choice >= drinkService.getDrinks().size() || choice < 0) {
-                    System.out.println("Wrong index. Try again: ");
-                } else {
-                    break;
+                drink.setSpecificDataDrink(scanner);
+                System.out.println(drink);
+                System.out.println("Finish adding the drink?\n  1) Yes\n  2) No");
+                int choice = scanner.nextInt();
+                if (choice == 1) {
+                    drinkService.addDrink(drink);
+                    System.out.println("Drink " + drink.getName() +" added successfully.");
+                    return;
+                } else if (choice == 2) {
+                    System.out.println("Drink " + drink.getName() + " was not added.");
+                    return;
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Wrong format. Try again: ");
                 scanner.nextLine();
             }
         }
-        drinkService.removeDrink(choice);
+    }
+
+    public void removeDrink() {
+        drinkService.showDrinks();
+        int index = -1;
+        while (true) {
+            System.out.println("Select the number of the drink to delete: ");
+            try {
+                index = scanner.nextInt() - 1;
+                break;
+            } catch (InputMismatchException e) {
+                System.out.println("Wrong format. Try again: ");
+                scanner.nextLine();
+            }
+        }
+        drinkService.removeDrink(index);
         System.out.println("Drink removed successfully.");
     }
 
     public void changeStatus() {
-        int choice = 0;
+        int indexOrder;
         while (true) {
+            indexOrder = 0;
             System.out.println("Select order number to change status: ");
             orderService.showOrders();
-
             try {
-                choice = scanner.nextInt() - 1;
-                if (choice < 0 || choice >= orderService.getOrders().size()) {
+                indexOrder = scanner.nextInt() - 1;
+                if (indexOrder < 0 || indexOrder >= orderService.getOrders().size()) {
                     System.out.println("Wrong index. Try again: ");
                     continue;
                 } else {
@@ -213,39 +173,27 @@ public class AdminMenu {
             } catch (InputMismatchException e) {
                 System.out.println("Wrong format. Try again: ");
                 scanner.nextLine();
-                continue;
             }
         }
 
         while (true) {
             System.out.println("Selected order: ");
-            System.out.println(orderService.getOrders().get(choice));
+            System.out.println(orderService.getOrders().get(indexOrder));
             System.out.println("  1) Cancel the order\n  2) Update status");
             int option = 0;
             try {
                 option = scanner.nextInt();
                 if (option == 1) {
-                    if (orderService.getOrders().get(choice).getStatus() == Status.CANSEL) {
-                        System.out.println("Order already canceled.");
-                        return;
-                    }
-                    orderService.canсelOrder(choice);
-                    System.out.println("The order of " + orderService.getOrders().get(choice).getUser() + " was cancelled.");
+                    orderService.canсelOrder(indexOrder);
                     orderService.showOrders();
                     return;
                 } else if (option == 2) {
-                    if (orderService.getOrders().get(choice).getStatus() == Status.CANSEL) {
-                        System.out.println("Order already canceled.");
+                    boolean resultChange = orderService.changeStatus(indexOrder, orderService.getOrders().get(indexOrder).getStatus());
+                    if (resultChange) {
+                        System.out.println("New status set: ");
+                        System.out.println(orderService.getOrders().get(indexOrder));
                         return;
                     }
-                    if (orderService.getOrders().get(choice).getStatus() == Status.DONE) {
-                        System.out.println("The work on the order is completed.");
-                        return;
-                    }
-                    orderService.changeStatus(choice, orderService.getOrders().get(choice).getStatus());
-                    System.out.println("New status set: ");
-                    orderService.getOrders().get(choice);
-                    return;
                 } else {
                     System.out.println("Wrong index. Try again: ");
                 }

@@ -43,15 +43,34 @@ public class OrderService {
         return new Order(user, address);
     }
 
-    public void canсelOrder(int option) {
-        orders.get(option).setStatus(Status.CANSEL);
+    public void canсelOrder(int indexOrder) {
+        if (orders.get(indexOrder).getStatus() == Status.CANSEL) {
+            System.out.println("Order already canceled.");
+            return;
+        } else if (orders.get(indexOrder).getStatus() == Status.DONE) {
+            System.out.println("Order already done.");
+            return;
+        }
+        orders.get(indexOrder).setStatus(Status.CANSEL);
     }
 
-    public void changeStatus(int indexOrder, Status currentStatus) {
+    public boolean changeStatus(int indexOrder, Status currentStatus) {
+        if (indexOrder < 0 || indexOrder >= orders.size()) {
+            System.out.println("Wrong index. Try again: ");
+            return false;
+        }
+        if (orders.get(indexOrder).getStatus() == Status.CANSEL) {
+            System.out.println("Order already canceled.");
+            return false;
+        } else if (orders.get(indexOrder).getStatus() == Status.DONE) {
+            System.out.println("The work on the order is completed.");
+            return false;
+        }
 
         ArrayList<Status> statuses = new ArrayList<>(Arrays.asList(Status.values()));
         int indexStatus = statuses.indexOf(currentStatus);
         orders.get(indexOrder).setStatus(statuses.get(indexStatus+1));
+        return true;
     }
 
     public void showOrders() {

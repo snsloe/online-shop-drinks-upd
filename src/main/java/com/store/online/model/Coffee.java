@@ -3,6 +3,9 @@ package com.store.online.model;
 import com.store.online.model.enumeration.CoffeeType;
 import com.store.online.model.enumeration.Roasting;
 
+import java.util.Arrays;
+import java.util.Scanner;
+
 public class Coffee extends Drink {
     private CoffeeType coffeeType;
     private Roasting roasting;
@@ -24,6 +27,17 @@ public class Coffee extends Drink {
 
     public void setRoasting(Roasting roasting) {
         this.roasting = roasting;
+    }
+
+    @Override
+    public void setSpecificDataDrink(Scanner scanner) {
+        System.out.println("Enter coffee types: ");
+        System.out.println("Available Coffee Type: " + Arrays.toString(CoffeeType.values()));
+        this.setCoffeeType(CoffeeType.valueOf(scanner.nextLine().trim().toUpperCase()));
+        System.out.println("Enter roastings: ");
+        System.out.println("Available roasting: " + Arrays.toString(Roasting.values()));
+        this.setRoasting(Roasting.valueOf(scanner.nextLine().trim().toUpperCase()));
+        System.out.println("The drink creation is completed.");
     }
 
     @Override

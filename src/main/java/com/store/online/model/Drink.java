@@ -5,6 +5,7 @@ import com.store.online.model.enumeration.Manufacturer;
 import com.store.online.model.enumeration.Package;
 
 import java.math.BigDecimal;
+import java.util.Scanner;
 
 public abstract class Drink {
     private String name;
@@ -61,6 +62,8 @@ public abstract class Drink {
     public void setaPackage(Package aPackage) {
         this.aPackage = aPackage;
     }
+
+    public void setSpecificDataDrink(Scanner scanner) {}
 
     @Override
     public String toString() {

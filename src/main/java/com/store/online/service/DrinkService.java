@@ -4,6 +4,7 @@ import com.store.online.model.Coffee;
 import com.store.online.model.Drink;
 import com.store.online.model.Tea;
 import com.store.online.model.enumeration.*;
+import com.store.online.model.enumeration.Package;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -40,12 +41,26 @@ public class DrinkService {
         this.drinks = drinks;
     }
 
+    public void inputMainDrinkData (Drink drink, String nameDrink, BigDecimal priceDrink, float weightDrink, Manufacturer manufacturerDrink, Country countryDrink, Package pakageDrink) {
+        drink.setName(nameDrink);
+        drink.setPrice(priceDrink);
+        drink.setWeight(weightDrink);
+        drink.setManufacturer(manufacturerDrink);
+        drink.setCountry(countryDrink);
+        drink.setaPackage(pakageDrink);
+    }
+
+
     public void addDrink(Drink drink) {
         drinks.add(drink);
     }
 
     public void removeDrink(int index) {
-        Drink removedDrink = drinks.get(index);
+        if (index >= drinks.size() || index < 0) {
+            System.out.println("Wrong index. Try again: ");
+            return;
+        }
+        //Drink removedDrink = drinks.get(index);
         drinks.remove(index);
 
     }
